@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NEON WIC — Nutrition Education Online</title>
+  <style>
+    :root {
+      --g1:  #4A9468;   /* bright medium green — darkest used */
+      --g2:  #64B082;   /* vibrant fresh green */
+      --g3:  #80C89A;   /* light bright green */
+      --g4:  #A2D8B2;   /* soft mint green */
+      --g5:  #C6EAD0;   /* very light mint */
+      --g6:  #E2F6E8;   /* pale mint wash */
+      --g7:  #F4FCF6;   /* near-white green */
+      --gold: #D4B050;  /* warm sun gold */
+      --bg:   #FAFCFA;  /* almost white */
+      --white: #FFFFFF;
+      --gray-100: #F2F8F3;
+      --gray-200: #E0EDE3;
+      --gray-400: #8AB89A;
+      --text:  #1E3D2A;
+      --muted: #5A7A66;
+      --radius: 14px;
+      --shadow: 0 2px 16px rgba(42,74,56,0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 0 44px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 10px rgba(30,56,40,0.07);
+    }
+
+    .logo-svg-wrap { display: flex; align-items: center; gap: 12px; }
+    .logo-svg { width: 52px; height: 52px; }
+    .logo-text-block { display: flex; flex-direction: column; line-height: 1; }
+
+    .logo-neon {
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--g2);
+      letter-spacing: 3px;
+      font-style: normal;
+      text-transform: uppercase;
+    }
+
+    .logo-wic-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .logo-dot-l { width: 5px; height: 5px; border-radius: 50%; background: var(--g4); }
+    .logo-dot-r { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+
+    .logo-wic-text {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--g1);
+      letter-spacing: 4px;
+    }
+
+    .logo-tagline-text {
+      font-size: 0.58rem;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 3px;
+      letter-spacing: 0.3px;
+    }
+
+    /* NAV */
+    nav { display: flex; gap: 6px; }
+
+    .nav-pill {
+      padding: 7px 16px;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all 0.18s;
+      text-decoration: none;
+    }
+
+    .nav-pill.online  { background: var(--g2); color: #fff; }
+    .nav-pill.live    { background: var(--g3); color: #fff; }
+    .nav-pill.written { background: var(--g1); color: #fff; }
+    .nav-pill:hover   { opacity: 0.85; transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--g7) 0%, #E8F5EA 50%, #FFFDF4 100%);
+      padding: 48px 44px 40px;
+      text-align: center;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .hero h1 {
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: var(--g1);
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .hero h1 .accent { color: var(--g3); }
+
+    .hero p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: 1.65;
+    }
+
+    .hero-badges {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      padding: 5px 14px;
+      border-radius: 50px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .badge-1 { background: var(--g6); color: var(--g2); }
+    .badge-2 { background: var(--g7); color: var(--g3); border: 1px solid var(--g6); }
+    .badge-3 { background: #FDF8E8; color: #8A6A10; border: 1px solid #E8D080; }
+
+    /* ── MAIN ── */
+    main { max-width: 1160px; margin: 0 auto; padding: 40px 44px 64px; }
+
+    .format-section { margin-bottom: 56px; }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--gold);
+      opacity: 0.95;
+    }
+
+    .section-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+
+    .format-online  .section-icon { background: var(--g7); }
+    .format-live    .section-icon { background: var(--g6); }
+    .format-written .section-icon { background: var(--gray-100); }
+
+    .section-info h2 { font-size: 1.05rem; font-weight: 900; color: var(--text); }
+    .section-info p  { font-size: 0.75rem; color: var(--muted); margin-top: 1px; }
+
+    /* ── LIVE BANNER ── */
+    .live-banner {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: linear-gradient(135deg, var(--g7) 0%, #FFFDF0 100%);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 14px 20px;
+      margin-bottom: 22px;
+      cursor: pointer;
+      transition: box-shadow 0.2s, transform 0.2s;
+      text-decoration: none;
+    }
+
+    .live-banner:hover { box-shadow: 0 6px 20px rgba(42,82,64,0.15); transform: translateY(-2px); }
+
+    .live-dot {
+      width: 11px; height: 11px; border-radius: 50%;
+      background: var(--g3); flex-shrink: 0;
+      box-shadow: 0 0 0 4px rgba(84,148,106,0.2);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { box-shadow: 0 0 0 4px rgba(84,148,106,0.2); }
+      50%      { box-shadow: 0 0 0 8px rgba(84,148,106,0.07); }
+    }
+
+    .live-banner-info { flex: 1; }
+    .live-banner-title { font-size: 0.72rem; font-weight: 900; color: var(--g2); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px; }
+    .live-banner-topic { font-size: 0.9rem; font-weight: 800; color: var(--text); margin-bottom: 3px; }
+    .live-banner-meta  { font-size: 0.76rem; color: var(--muted); display: flex; gap: 14px; }
+    .live-banner-cta   { padding: 8px 18px; background: var(--g3); color: #fff; border-radius: 50px; font-size: 0.78rem; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+
+    /* ── GRID ── */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) { .categories-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 580px) {
+      .categories-grid { grid-template-columns: 1fr; }
+      main { padding: 24px 18px 48px; }
+      header { padding: 0 18px; }
+      .hero { padding: 30px 18px 28px; }
+      nav { flex-wrap: wrap; }
+    }
+
+    /* ── CATEGORY CARD ── */
+    .category-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid var(--gray-200);
+    }
+
+    .card-header {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      user-select: none;
+      transition: opacity 0.15s;
+    }
+
+    .card-header:hover { opacity: 0.92; }
+
+    /* Green gradient spectrum — vivid, saturated */
+    .cat-1 .card-header { background: linear-gradient(90deg, #3DBE78, #5CD490); }
+    .cat-2 .card-header { background: linear-gradient(90deg, #2EB86A, #4ED088); }
+    .cat-3 .card-header { background: linear-gradient(90deg, #52C882, #72E09C); }
+    .cat-4 .card-header { background: linear-gradient(90deg, #28A862, #3DBE78); }
+    .cat-5 .card-header { background: linear-gradient(90deg, #68D498, #88EAB0); }
+    .cat-6 .card-header { background: linear-gradient(90deg, #1E9454, #2EB86A); }
+
+    .card-num {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: rgba(255,255,255,0.22);
+      border: 1.5px solid rgba(212,176,80,0.6);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.68rem; font-weight: 900; color: #fff; flex-shrink: 0;
+    }
+
+    .card-title { font-size: 0.85rem; font-weight: 800; color: #fff; flex: 1; }
+
+    .card-chevron {
+      font-size: 0.7rem; color: rgba(255,255,255,0.75);
+      transition: transform 0.25s; flex-shrink: 0;
+    }
+
+    .category-card.open .card-chevron { transform: rotate(180deg); }
+
+    /* ── ACCORDION ── */
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    .category-card.open .accordion-body { max-height: 400px; }
+
+    .topic-list { padding: 6px 0 8px; }
+
+    .topic-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 16px;
+      cursor: pointer;
+      border-left: 3px solid transparent;
+      transition: background 0.12s, border-color 0.12s;
+    }
+
+    .topic-row:hover { background: var(--gray-100); }
+
+    .cat-1 .topic-row:hover { border-left-color: #64B082; }
+    .cat-2 .topic-row:hover { border-left-color: #76BF92; }
+    .cat-3 .topic-row:hover { border-left-color: #88CCA0; }
+    .cat-4 .topic-row:hover { border-left-color: #4A9468; }
+    .cat-5 .topic-row:hover { border-left-color: #96D4AC; }
+    .cat-6 .topic-row:hover { border-left-color: #3A7858; }
+
+    .topic-num  { font-size: 0.67rem; font-weight: 700; color: var(--gray-400); width: 14px; flex-shrink: 0; padding-top: 2px; }
+    .topic-text { font-size: 0.8rem; color: var(--muted); line-height: 1.45; flex: 1; }
+    .topic-row:hover .topic-text { color: var(--text); }
+    .topic-arrow { font-size: 0.62rem; color: var(--gray-400); opacity: 0; transition: opacity 0.12s; padding-top: 3px; }
+    .topic-row:hover .topic-arrow { opacity: 1; }
+
+    /* ── MODAL ── */
+    .overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(30,56,40,0.4); backdrop-filter: blur(4px);
+      z-index: 200; align-items: center; justify-content: center; padding: 20px;
+    }
+
+    .overlay.active { display: flex; }
+
+    .modal {
+      background: var(--white);
+      border-radius: 18px; padding: 36px;
+      max-width: 420px; width: 100%;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(30,56,40,0.16);
+      animation: pop 0.22s cubic-bezier(0.175,0.885,0.32,1.275);
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.88); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-close {
+      position: absolute; top: 14px; right: 14px;
+      background: var(--gray-100); border: none;
+      width: 28px; height: 28px; border-radius: 50%;
+      font-size: 0.8rem; color: var(--muted); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.15s;
+    }
+
+    .modal-close:hover { background: var(--gray-200); }
+
+    .modal-format {
+      display: inline-block; padding: 3px 10px;
+      border-radius: 4px; font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.3px; margin-bottom: 12px;
+    }
+
+    .modal-topic { font-size: 1rem; font-weight: 800; color: var(--text); line-height: 1.4; margin-bottom: 14px; }
+    .modal-divider { height: 1px; background: var(--gray-200); margin-bottom: 14px; }
+    .modal-body { font-size: 0.84rem; color: var(--muted); line-height: 1.6; margin-bottom: 22px; }
+    .modal-body strong { color: var(--text); }
+
+    .modal-btn {
+      width: 100%; padding: 11px; border-radius: 8px; border: none;
+      color: #fff; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+      background: var(--g2);
+      transition: opacity 0.15s, transform 0.15s;
+    }
+
+    .modal-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 2px solid var(--gold);
+      background: var(--white);
+      text-align: center;
+      padding: 22px 40px;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    footer strong { color: var(--g1); }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-svg-wrap">
+    <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <!-- Sun rays — warm gold complements green -->
+      <line x1="50" y1="8"  x2="50" y2="2"  stroke="#C8A840" stroke-width="3"   stroke-linecap="round"/>
+      <line x1="66" y1="13" x2="70" y2="8"  stroke="#C8A840" stroke-width="3"   stroke-linecap="round"/>
+      <line x1="77" y1="25" x2="82" y2="21" stroke="#C8A840" stroke-width="3"   stroke-linecap="round"/>
+      <line x1="34" y1="13" x2="30" y2="8"  stroke="#C8A840" stroke-width="3"   stroke-linecap="round"/>
+      <line x1="23" y1="25" x2="18" y2="21" stroke="#C8A840" stroke-width="3"   stroke-linecap="round"/>
+      <path d="M22 38 A28 28 0 0 1 78 38" stroke="#C8A840" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <!-- Left leaf -->
+      <g transform="rotate(-38 38 62)">
+        <path d="M38 72 C28 68 20 60 22 50 C24 42 32 38 38 40 C44 38 50 44 48 52 C46 62 48 70 38 72 Z" fill="#7FAF80"/>
+        <path d="M38 72 C32 66 26 58 28 50 C30 44 34 40 38 40 Z" fill="#5A8A5B" opacity="0.3"/>
+        <line x1="38" y1="72" x2="38" y2="40" stroke="#4A7A4B" stroke-width="1.1" stroke-linecap="round"/>
+        <line x1="37" y1="65" x2="29" y2="60" stroke="#4A7A4B" stroke-width="0.7" stroke-linecap="round" opacity="0.7"/>
+        <line x1="37" y1="57" x2="27" y2="53" stroke="#4A7A4B" stroke-width="0.7" stroke-linecap="round" opacity="0.7"/>
+        <line x1="37" y1="50" x2="29" y2="47" stroke="#4A7A4B" stroke-width="0.7" stroke-linecap="round" opacity="0.7"/>
+        <line x1="39" y1="65" x2="46" y2="61" stroke="#4A7A4B" stroke-width="0.7" stroke-linecap="round" opacity="0.7"/>
+        <line x1="39" y1="57" x2="47" y2="54" stroke="#4A7A4B" stroke-width="0.7" stroke-linecap="round" opacity="0.7"/>
+        <line x1="39" y1="50" x2="45" y2="47" stroke="#4A7A4B" stroke-width="0.7" stroke-linecap="round" opacity="0.7"/>
+      </g>
+      <!-- Right leaf -->
+      <g transform="rotate(38 62 62)">
+        <path d="M62 72 C72 68 80 60 78 50 C76 42 68 38 62 40 C56 38 50 44 52 52 C54 62 52 70 62 72 Z" fill="#7FAF80"/>
+        <path d="M62 72 C68 66 74 58 72 50 C70 44 66 40 62 40 Z" fill="#5A8A5B" opacity="0.3"/>
+        <line x1="62" y1="72" x2="62" y2="40" stroke="#4A7A4B" stroke-width="1.1" stroke-linecap="round"/>
+        <line x1="63" y1="65" x2="71" y2="60" stroke="#4A7A4B" stroke-width="0.7" stroke-linecap="round" opacity="0.7"/>
+        <line x1="63" y1="57" x2="73" y2="53" stroke="#4A7A4B" stroke-width="0.7" stroke-linecap="round" opacity="0.7"/>
+        <line x1="63" y1="50" x2="71" y2="47" stroke="#4A7A4B" stroke-width="0.7" stroke-linecap="round" opacity="0.7"/>
+        <line x1="61" y1="65" x2="54" y2="61" stroke="#4A7A4B" stroke-width="0.7" stroke-linecap="round" opacity="0.7"/>
+        <line x1="61" y1="57" x2="53" y2="54" stroke="#4A7A4B" stroke-width="0.7" stroke-linecap="round" opacity="0.7"/>
+        <line x1="61" y1="50" x2="55" y2="47" stroke="#4A7A4B" stroke-width="0.7" stroke-linecap="round" opacity="0.7"/>
+      </g>
+    </svg>
+
+    <div class="logo-text-block">
+      <div class="logo-neon">neon</div>
+      <div class="logo-wic-row">
+        <div class="logo-dot-l"></div>
+        <div class="logo-wic-text">WIC</div>
+        <div class="logo-dot-r"></div>
+      </div>
+      <div class="logo-tagline-text">Nutrition Education Online</div>
+    </div>
+  </div>
+
+  <nav>
+    <a href="#online"  class="nav-pill online" >💻 Online Classes</a>
+    <a href="#live"    class="nav-pill live"   >🎤 Live Classes</a>
+    <a href="#written" class="nav-pill written">📄 Written Materials</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Nutrition Education <span class="accent">For Every Life Stage</span></h1>
+  <p>Explore evidence-based nutrition content tailored for every WIC participant, from pregnancy through early childhood.</p>
+  <div class="hero-badges">
+    <span class="badge badge-1">💻 Online Classes</span>
+    <span class="badge badge-2">🎤 Live Classes</span>
+    <span class="badge badge-3">📄 Written Educational Materials</span>
+  </div>
+</div>
+
+<main>
+
+  <!-- ONLINE CLASSES -->
+  <section class="format-section format-online" id="online">
+    <div class="section-header">
+      <div class="section-icon">💻</div>
+      <div class="section-info">
+        <h2>Online Classes</h2>
+        <p>Self-paced modules with slides, narration, and knowledge checks</p>
+      </div>
+    </div>
+    <div class="categories-grid" id="online-grid"></div>
+  </section>
+
+  <!-- LIVE CLASSES -->
+  <section class="format-section format-live" id="live">
+    <div class="section-header">
+      <div class="section-icon">🎤</div>
+      <div class="section-info">
+        <h2>Live Classes</h2>
+        <p>Facilitator-led group sessions with guided discussion</p>
+      </div>
+    </div>
+
+    <a href="#" class="live-banner">
+      <div class="live-dot"></div>
+      <div class="live-banner-info">
+        <div class="live-banner-title">🎤 Live Class Available</div>
+        <div class="live-banner-topic">Breastfeeding: Benefits, Intention-Building &amp; Preparing for Success</div>
+        <div class="live-banner-meta">
+          <span>📅 Wednesday, June 11</span>
+          <span>🕙 10:00 AM</span>
+        </div>
+      </div>
+      <div class="live-banner-cta">Register →</div>
+    </a>
+
+    <div class="categories-grid" id="live-grid"></div>
+  </section>
+
+  <!-- WRITTEN MATERIALS -->
+  <section class="format-section format-written" id="written">
+    <div class="section-header">
+      <div class="section-icon">📄</div>
+      <div class="section-info">
+        <h2>Written Nutrition Educational Material</h2>
+        <p>Printable handouts and condensed reference guides</p>
+      </div>
+    </div>
+    <div class="categories-grid" id="written-grid"></div>
+  </section>
+
+</main>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <span class="modal-format" id="modal-format"></span>
+    <div class="modal-topic" id="modal-topic"></div>
+    <div class="modal-divider"></div>
+    <div class="modal-body">
+      <strong>Content coming soon.</strong><br>
+      This lesson is being developed by our nutrition education team. Check back soon!
+    </div>
+    <button class="modal-btn" onclick="closeModal()">Got it, thanks!</button>
+  </div>
+</div>
+
+<footer>
+  <strong>NEON WIC</strong> · Nutrition Education Online · For Every Life Stage &nbsp;·&nbsp; Powered by <strong>Truenorth Corporation</strong>
+</footer>
+
+<script>
+  const categories = [
+    { num: 1, name: "Pregnant Women", topics: [
+      "Healthy weight gain by trimester",
+      "Key nutrients: folic acid, iron, calcium, DHA, and prenatal supplements",
+      "Foods and substances to avoid (alcohol, listeria-risk foods, high-mercury fish)",
+      "Managing gestational diabetes and hypertension through diet",
+      "Breastfeeding promotion: benefits, intention-building, and preparing for success"
+    ]},
+    { num: 2, name: "Breastfeeding Mothers", topics: [
+      "Benefits of breastfeeding for mother and infant",
+      "Establishing milk supply, latch, and positioning",
+      "Maternal dietary needs and foods that support milk production",
+      "Medications, alcohol, and caffeine during breastfeeding",
+      "Pumping, storage, and continuing breastfeeding after returning to work"
+    ]},
+    { num: 3, name: "Postpartum Women", topics: [
+      "Nutritional recovery after delivery",
+      "Postpartum weight management and physical activity",
+      "Postpartum depression and its relationship to nutrition",
+      "Reducing chronic disease risk through diet and lifestyle",
+      "Family meal planning using WIC food benefits"
+    ]},
+    { num: 4, name: "Infants (0–12 months)", topics: [
+      "Breastfeeding vs. formula: benefits, types, and safe preparation",
+      "Recognizing hunger and fullness cues (responsive feeding)",
+      "Introduction to solid foods: timing, readiness signs, and first foods",
+      "Preventing iron-deficiency anemia",
+      "Foods and beverages to avoid (honey, cow's milk, juice, choking hazards)"
+    ]},
+    { num: 5, name: "Children (1–5 years)", topics: [
+      "Balanced meals using MyPlate guidelines for toddlers and preschoolers",
+      "Preventing and addressing iron-deficiency anemia",
+      "Dental health: sugar, juice, and bottle habits",
+      "Physical activity recommendations and limiting screen time",
+      "Addressing picky eating and building healthy mealtime routines"
+    ]},
+    { num: 6, name: "General Topics", topics: [
+      "Safe food handling, storage, and preparation at home",
+      "Keeping up with your nutrition care plan",
+      "Harmful substance abuse",
+      "Preventive healthcare: well-child visits, immunizations, and oral health",
+      "WIC program benefits, food package, and community resources"
+    ]}
+  ];
+
+  const formats = [
+    { id: "online-grid",  label: "💻 Online Class",     badgeBg: "#D4ECD8", badgeColor: "#2A5240" },
+    { id: "live-grid",    label: "🎤 Live Class",       badgeBg: "#E0F2E4", badgeColor: "#3A7252" },
+    { id: "written-grid", label: "📄 Written Material", badgeBg: "#EEF2EF", badgeColor: "#1E3828" }
+  ];
+
+  function buildGrid({ id, label, badgeBg, badgeColor }) {
+    const container = document.getElementById(id);
+    categories.forEach(cat => {
+      const card = document.createElement('div');
+      card.className = `category-card cat-${cat.num}`;
+      card.innerHTML = `
+        <div class="card-header" onclick="toggleCard(this)">
+          <div class="card-num">${cat.num}</div>
+          <div class="card-title">${cat.name}</div>
+          <div class="card-chevron">▼</div>
+        </div>
+        <div class="accordion-body">
+          <div class="topic-list">
+            ${cat.topics.map((t, i) => `
+              <div class="topic-row" onclick="openModal(${JSON.stringify(t)}, ${JSON.stringify(label)}, ${JSON.stringify(badgeBg)}, ${JSON.stringify(badgeColor)})">
+                <span class="topic-num">${i + 1}</span>
+                <span class="topic-text">${t}</span>
+                <span class="topic-arrow">›</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  formats.forEach(buildGrid);
+
+  function toggleCard(headerEl) {
+    const card = headerEl.closest('.category-card');
+    card.classList.toggle('open');
+  }
+
+  function openModal(topic, label, badgeBg, badgeColor) {
+    document.getElementById('modal-topic').textContent = topic;
+    const fmt = document.getElementById('modal-format');
+    fmt.textContent = label;
+    fmt.style.background = badgeBg;
+    fmt.style.color = badgeColor;
+    document.getElementById('overlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('overlay').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('overlay').addEventListener('click', e => {
+    if (e.target === document.getElementById('overlay')) closeModal();
+  });
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  document.querySelectorAll('.nav-pill').forEach(pill => {
+    pill.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(pill.getAttribute('href')).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+</body>
+</html>
